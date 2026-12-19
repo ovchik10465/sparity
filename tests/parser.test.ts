@@ -45,3 +45,10 @@ test('formats a record as tab separated text', () => {
   const record = parseLine(JSON.stringify({ event: 'delta', id: 'a1', data: { n: 2 } }), 3);
   assert.equal(formatRecord(record), '3\tdelta\ta1\t' + JSON.stringify({ n: 2 }));
 });
+
+test('rejects non-string ids', () => {
+  assert.throws(
+    () => parseLine(JSON.stringify({ event: 'delta', id: 7 }), 1),
+    /id must be a string/,
+  );
+});
